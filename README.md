@@ -74,3 +74,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Versioned config actor, typed rule AST, evaluator, snapshot subscribers. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement exact targeting and deterministic percentage rollout with stable hash and explicit salt; atomic config publication, default on invalid rules.
+
+### Executable acceptance workload
+Evaluate 10k fixed synthetic subjects, compare repeat decisions across versions/backends; test invalid config and stale update.
+
+### Formal obligations
+Deterministic evaluation, monotonic config versions and atomic publication. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Evaluations/sec, config propagation p99 and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
